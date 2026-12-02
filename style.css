@@ -1,0 +1,949 @@
+/* ==========================================================================
+   NOEMA — No-Asset Pure CSS3 Architectural Editorial Experience
+   ========================================================================== */
+
+:root {
+  /* Color System */
+  --ivory: #F5F0EC;
+  --blush: #E9D6D3;
+  --pink: #D9BFC2;
+  --lavender: #D8D5E9;
+  --beige: #D8C8B8;
+  --charcoal: #242326;
+  --paper: #FAF8F5;
+  --muted: #58545D;
+  --mauve: #B8A7B5;
+  --rule: rgba(36, 35, 38, 0.12);
+
+  /* Typography & Rhythm */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Base & Reset --- */
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body, h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 4px;
+}
+
+body {
+  font: 400 clamp(0.96rem, 0.9rem + 0.25vw, 1.05rem) / 1.6 var(--sans);
+  color: var(--charcoal);
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* --- Shared Layout & Typography Utilities --- */
+.container {
+  padding-inline: max(var(--gutter), (100% - 90rem) / 2);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 6.5vw, 6.5rem);
+}
+
+.bg-paper {
+  background: var(--paper);
+}
+
+.bg-ivory {
+  background: var(--ivory);
+}
+
+.border-top {
+  border-block-start: 1px solid var(--rule);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.stack {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.stack-sm {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.serif-italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-size: clamp(1.75rem, 1.25rem + 2.1vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.statement {
+  font-size: clamp(2.1rem, 1.4rem + 3.1vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 1rem + 0.55vw, 1.4rem);
+  font-weight: 300;
+  line-height: 1.5;
+  max-inline-size: 46ch;
+}
+
+.muted {
+  color: var(--muted);
+  max-inline-size: 52ch;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+/* ==========================================================================
+   01. MINIMAL NAVIGATION & NATIVE POPOVER
+   ========================================================================== */
+.site-header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  padding-block: clamp(1.1rem, 2.4vw, 2rem);
+}
+
+.nav,
+.nav-right,
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.2rem, 2.5vw, 2.5rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: 1.06rem;
+  letter-spacing: -0.025em;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 0.82rem;
+  padding-block: 0.5rem;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.25rem;
+  block-size: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.orbit-btn,
+.scroll-ring,
+.close-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.9);
+  border: 1px solid var(--rule);
+  transition: transform 0.3s var(--ease);
+}
+
+.orbit-btn:hover,
+.scroll-ring:hover {
+  transform: scale(1.06);
+}
+
+.popover-panel {
+  margin: auto;
+  inline-size: min(90vw, 26rem);
+  padding: 2rem;
+  background: var(--paper);
+  border: 1px solid var(--beige);
+  box-shadow: 0 20px 48px rgba(36, 35, 38, 0.14);
+}
+
+.popover-panel::backdrop {
+  background: rgba(36, 35, 38, 0.22);
+}
+
+.popover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+.chapter-list a {
+  display: flex;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-block-end: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.chapter-list a span {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+  align-self: center;
+}
+
+.chapter-list a:hover {
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   02. CINEMATIC PURE-CSS ARCHITECTURAL HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-block-size: 92svh;
+  block-size: 100dvh;
+  max-block-size: 66rem;
+  display: grid;
+  grid-template-rows: 1fr auto 0.9fr auto;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-scene,
+.hero-scene > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Sunlit plaster courtyard & diagonal daylight shaft */
+.hero-scene {
+  background:
+    linear-gradient(
+      124deg,
+      rgba(250, 248, 245, 0.85) 0%,
+      rgba(233, 214, 211, 0.45) 38%,
+      rgba(216, 200, 184, 0.55) 40%,
+      rgba(245, 240, 236, 0.88) 72%
+    ),
+    linear-gradient(180deg, var(--blush) 0%, var(--ivory) 54%, var(--beige) 76%);
+}
+
+/* Twin 3D plaster arches on the left */
+.arches {
+  inset: 8% auto 26% 3.5%;
+  inline-size: clamp(9rem, 23vw, 22rem);
+}
+
+.arches::before,
+.arches::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--blush) 48%, var(--mauve) 60%, var(--lavender) 100%);
+  box-shadow: inset 18px 0 0 var(--paper), inset 24px 0 18px rgba(36, 35, 38, 0.08);
+}
+
+.arches::before {
+  inset-inline: 0 38%;
+}
+
+.arches::after {
+  inset: 12% 0 0 56%;
+  opacity: 0.9;
+}
+
+/* Right plaster wing & twin sky apertures */
+.windows {
+  inset: 0 0 26% auto;
+  inline-size: clamp(8rem, 25vw, 24rem);
+  background: linear-gradient(165deg, var(--ivory), var(--blush));
+  box-shadow: -16px 0 30px rgba(36, 35, 38, 0.05);
+}
+
+.windows::before,
+.windows::after {
+  content: "";
+  position: absolute;
+  inset-block: 14% 26%;
+  inline-size: 25%;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--paper) 74%, var(--mauve) 75%, var(--beige) 100%);
+  box-shadow: inset 10px 6px 0 rgba(216, 200, 184, 0.72);
+}
+
+.windows::before {
+  inset-inline-start: 20%;
+}
+
+.windows::after {
+  inset-inline-end: 16%;
+}
+
+/* Sculpted central stairs + pearl sphere */
+.stairs {
+  inset: auto auto 26% 49%;
+  transform: translateX(-50%);
+  inline-size: clamp(12rem, 27vw, 24rem);
+  block-size: clamp(4.5rem, 11vh, 7.5rem);
+  background: repeating-linear-gradient(180deg, var(--paper) 0 9px, #DFC8C4 9px 17px);
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.stairs::before {
+  content: "";
+  position: absolute;
+  inset: -34% 6% auto auto;
+  inline-size: clamp(3rem, 6vw, 5.2rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, var(--paper), var(--blush) 52%, var(--mauve));
+}
+
+/* Reflective foreground water pool + organic stones & ripple rings */
+.water {
+  inset: auto 0 0;
+  block-size: 26%;
+  background:
+    repeating-linear-gradient(180deg, rgba(250, 248, 245, 0.25) 0 2px, transparent 2px 12px),
+    linear-gradient(180deg, rgba(184, 167, 181, 0.35), rgba(216, 213, 233, 0.45) 30%, rgba(233, 214, 211, 0.52) 65%, var(--paper));
+}
+
+.water::before,
+.water::after {
+  content: "";
+  position: absolute;
+  border-radius: 52% 48% 45% 55% / 60% 54% 46% 40%;
+  background: radial-gradient(ellipse at 34% 26%, var(--paper), var(--beige) 60%, var(--mauve));
+  box-shadow:
+    0 8px 14px rgba(36, 35, 38, 0.14),
+    0 0 0 8px rgba(250, 248, 245, 0.2),
+    0 0 0 18px rgba(216, 213, 233, 0.18);
+}
+
+.water::before {
+  inset: 34% 18% auto auto;
+  inline-size: clamp(3.5rem, 7vw, 6.5rem);
+  block-size: clamp(1.8rem, 3.5vw, 3.2rem);
+}
+
+.water::after {
+  inset: 22% 8% auto auto;
+  inline-size: clamp(2.8rem, 5.5vw, 5rem);
+  block-size: clamp(1.4rem, 2.8vw, 2.5rem);
+}
+
+/* Hero Typography & Controls */
+.hero-copy {
+  grid-row: 2;
+  text-align: center;
+  padding-inline: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.hero-title {
+  display: grid;
+  line-height: 0.88;
+}
+
+.hero-title .serif-italic {
+  font-size: clamp(3rem, 1.9rem + 4.8vw, 6.2rem);
+  font-weight: 300;
+}
+
+.hero-title .sans-display {
+  font-size: clamp(2.7rem, 1.6rem + 4.4vw, 5.5rem);
+  letter-spacing: -0.045em;
+  margin-block-start: -0.08em;
+}
+
+.pill-cta,
+.hero-pill,
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-block-size: 2.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.pill-cta {
+  padding: 0.75rem 1.5rem;
+  background: rgba(250, 248, 245, 0.94);
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 26px rgba(36, 35, 38, 0.08);
+}
+
+.pill-cta:hover,
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(36, 35, 38, 0.14);
+}
+
+.pill-cta:hover .arrow,
+.cta-primary:hover .arrow,
+.study:hover .arrow {
+  transform: translateX(4px);
+}
+
+.hero-bar {
+  grid-row: 4;
+  inline-size: 100%;
+  padding-block-end: clamp(1.25rem, 3vh, 2rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.hero-pill {
+  justify-self: start;
+  padding: 0.45rem 0.95rem;
+  background: rgba(250, 248, 245, 0.78);
+  border: 1px solid var(--rule);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.hero-pill .dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--charcoal);
+}
+
+.hero-bar .eyebrow:last-child {
+  justify-self: end;
+}
+
+/* ==========================================================================
+   03. EDITORIAL INTRODUCTION
+   ========================================================================== */
+.col-meta {
+  grid-column: 1 / 4;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block-start: 0.5rem;
+}
+
+.rule {
+  flex: 1;
+  block-size: 1px;
+  background: var(--beige);
+}
+
+.col-main {
+  grid-column: 4 / 12;
+}
+
+.col-aside {
+  grid-column: 1 / 6;
+  margin-block-start: 1.5rem;
+  max-inline-size: 22rem;
+}
+
+.col-offset {
+  grid-column: 7 / 12;
+  margin-block-start: 1.5rem;
+}
+
+.scene-threshold {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(145deg, var(--ivory) 0%, var(--blush) 65%, var(--beige) 100%);
+  border: 1px solid var(--rule);
+}
+
+.scene-threshold::before {
+  content: "";
+  position: absolute;
+  inset: 14% 22% 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--paper) 64%, var(--mauve) 100%);
+  box-shadow: inset 12px 0 0 var(--paper), inset 16px 0 12px rgba(36, 35, 38, 0.06);
+}
+
+.scene-threshold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(250, 248, 245, 0.45) 0%, transparent 48%, rgba(36, 35, 38, 0.05) 100%);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--beige);
+}
+
+.pillars dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pillars dd {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin-block-start: 0.25rem;
+}
+
+/* ==========================================================================
+   04, 05 & 06. CSS ARCHITECTURAL SCENES & EDITORIAL SECTIONS
+   ========================================================================== */
+.study {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.study-landscape {
+  grid-column: 1 / 8;
+  margin-block-start: 2rem;
+}
+
+.study-vertical {
+  grid-column: 9 / 13;
+  margin-block-start: clamp(4rem, 8vw, 7.5rem);
+}
+
+.study-wide {
+  grid-column: 3 / 13;
+  margin-block-start: clamp(2rem, 4vw, 4rem);
+}
+
+.study h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+}
+
+.study-note summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-block-end: 1px solid var(--rule);
+  padding-block: 0.3rem;
+  list-style: none;
+}
+
+.study-note[open] summary .arrow {
+  transform: rotate(90deg);
+}
+
+.study-note p {
+  margin-block-start: 0.65rem;
+  color: var(--muted);
+  max-inline-size: 46ch;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  transition: transform 0.8s var(--ease);
+}
+
+.study:hover .scene {
+  transform: scale(1.02);
+}
+
+/* Scene 1: Colonnade */
+.scene-colonnade {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--blush) 48%, var(--beige) 52%, var(--ivory) 100%);
+}
+
+.scene-colonnade::before {
+  content: "";
+  position: absolute;
+  inset: 0 28% 36% 6%;
+  background: repeating-linear-gradient(90deg, var(--paper) 0 18px, transparent 18px 82px);
+  border-radius: 999px 999px 0 0;
+  opacity: 0.9;
+}
+
+.scene-colonnade::after {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  background: linear-gradient(90deg, rgba(216, 213, 233, 0.55) 38%, var(--beige) 39%, var(--ivory) 100%);
+}
+
+/* Scene 2: Sculptural Staircase */
+.scene-stair {
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(155deg, var(--ivory), var(--blush) 65%, var(--lavender));
+}
+
+.scene-stair::before {
+  content: "";
+  position: absolute;
+  inset: 12% 58% 22% 10%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--mauve), rgba(36, 35, 38, 0.14));
+}
+
+.scene-stair::after {
+  content: "";
+  position: absolute;
+  inset: 14% 0 0 18%;
+  border-radius: 100% 0 0 0;
+  background: radial-gradient(circle at 20% 20%, var(--paper), var(--pink) 70%, var(--mauve));
+  box-shadow: -16px 20px 30px rgba(36, 35, 38, 0.08);
+}
+
+/* Scene 3: Twilight Pavilion */
+.scene-pavilion {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--blush) 48%, var(--mauve) 50%, var(--lavender) 78%, var(--ivory) 100%);
+}
+
+.scene-pavilion::before,
+.scene-pavilion::after {
+  content: "";
+  position: absolute;
+  inset-block: 18% 22%;
+  background: linear-gradient(180deg, rgba(250, 248, 245, 0.72), rgba(216, 213, 233, 0.35) 54%, rgba(250, 248, 245, 0.2));
+  border-inline: 1px solid rgba(250, 248, 245, 0.55);
+}
+
+.scene-pavilion::before {
+  inset-inline: 22% 66%;
+}
+
+.scene-pavilion::after {
+  inset-inline: 64% 24%;
+}
+
+/* Philosophy Split & Aperture Study */
+.col-left {
+  grid-column: 1 / 6;
+}
+
+.col-right {
+  grid-column: 7 / 13;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  padding-block: 0.9rem;
+  border-block-start: 1px solid var(--beige);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.notes li span {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--charcoal);
+}
+
+.scene-aperture {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(135deg, var(--ivory), var(--blush) 70%, var(--beige));
+}
+
+.scene-aperture::before {
+  content: "";
+  position: absolute;
+  inset: 0 46% 52% 46%;
+  background: linear-gradient(180deg, var(--paper), var(--lavender));
+  border: 1px solid var(--beige);
+}
+
+.scene-aperture::after {
+  content: "";
+  position: absolute;
+  inset: 46% 18% 10% 34%;
+  background: linear-gradient(160deg, rgba(250, 248, 245, 0.9), rgba(233, 214, 211, 0.15));
+  clip-path: polygon(22% 0, 44% 0, 100% 100%, 42% 100%);
+}
+
+/* Full-Width Sanctuary Oculus */
+.moment {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.scene-oculus {
+  block-size: clamp(22rem, 64dvh, 42rem);
+  display: grid;
+  align-items: end;
+  background: linear-gradient(135deg, #CAB8A8, var(--beige) 50%, #B9A799);
+}
+
+.scene-oculus::before {
+  content: "";
+  position: absolute;
+  inset: 8% auto auto 50%;
+  transform: translateX(-50%);
+  inline-size: min(62vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--blush) 58%, var(--paper) 60%, var(--mauve) 100%);
+  box-shadow: inset 18px 10px 0 rgba(216, 200, 184, 0.65);
+}
+
+.scene-oculus::after {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  background: linear-gradient(180deg, var(--paper), var(--beige));
+  clip-path: polygon(45% 0, 55% 0, 62% 100%, 38% 100%);
+  opacity: 0.85;
+}
+
+.moment-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: var(--paper);
+  background: linear-gradient(to top, rgba(36, 35, 38, 0.62), transparent);
+}
+
+.moment-copy .eyebrow {
+  color: rgba(250, 248, 245, 0.85);
+  margin-block-end: 0.65rem;
+}
+
+/* ==========================================================================
+   07 & 08. FINAL CALL TO ACTION & FOOTER
+   ========================================================================== */
+.cta-band {
+  background: linear-gradient(180deg, var(--ivory), var(--blush) 60%, var(--ivory));
+  text-align: center;
+}
+
+.cta-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+
+.cta-primary {
+  padding: 0.9rem 1.9rem;
+  background: var(--charcoal);
+  color: var(--paper);
+}
+
+.site-footer {
+  padding-block: clamp(3rem, 5vw, 4.5rem) 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-block-end: 2.5rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+.footer-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-start: 0.85rem;
+  font-size: 0.875rem;
+}
+
+.footer-bottom {
+  padding-block-start: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: fade-up 0.9s var(--ease) backwards;
+  }
+
+  .hero-title {
+    animation-delay: 0.14s;
+  }
+
+  .pill-cta {
+    animation-delay: 0.28s;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+
+@media (max-width: 64rem) {
+  .col-meta,
+  .col-main,
+  .col-aside,
+  .col-offset,
+  .study-wide {
+    grid-column: 1 / -1;
+  }
+
+  .col-aside {
+    max-inline-size: 20rem;
+  }
+
+  .study-landscape {
+    grid-column: 1 / 8;
+  }
+
+  .study-vertical {
+    grid-column: 8 / 13;
+    margin-block-start: 2rem;
+  }
+
+  .col-left {
+    grid-column: 1 / 7;
+  }
+
+  .col-right {
+    grid-column: 7 / 13;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .nav-links,
+  .hero-pill {
+    display: none;
+  }
+
+  .hero-bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+
+  .grid-12,
+  .pillars,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .study-landscape,
+  .study-vertical,
+  .col-left,
+  .col-right {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
+  }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>noema — Creating the Unexpected</title>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- =========================================================================
+       01. MINIMAL NAVIGATION & EDITION INDEX POPOVER
+       ========================================================================= -->
+  <header class="site-header container">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="brand">noema</a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#hero">Index</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button
+          type="button"
+          class="orbit-btn"
+          popovertarget="index-menu"
+          aria-label="Open edition index"
+        >
+          ••
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="index-menu" popover="auto" class="popover-panel" aria-label="Edition Index">
+    <div class="popover-head">
+      <span class="eyebrow">Edition 01 — Index</span>
+      <button
+        type="button"
+        class="close-btn"
+        popovertarget="index-menu"
+        popovertargetaction="hide"
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </div>
+
+    <ol class="chapter-list">
+      <li><a href="#hero"><span>00</span> Sanctuary</a></li>
+      <li><a href="#editorial"><span>01</span> Perspective</a></li>
+      <li><a href="#explore"><span>02</span> Curated Studies</a></li>
+      <li><a href="#about"><span>03</span> Philosophy</a></li>
+      <li><a href="#moment"><span>04</span> Horizon</a></li>
+      <li><a href="#contact"><span>05</span> Dialogue</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <!-- =======================================================================
+         02. CINEMATIC PURE-CSS ARCHITECTURAL HERO
+         ======================================================================= -->
+    <section id="hero" class="hero" aria-label="Hero Sanctuary">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="arches"></div>
+        <div class="windows"></div>
+        <div class="stairs"></div>
+        <div class="water"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">A creative experience beyond expectations</p>
+        <h1 class="hero-title">
+          <span class="serif-italic">Creating the</span>
+          <span class="sans-display">unexpected</span>
+        </h1>
+        <a href="#editorial" class="pill-cta">
+          Explore the Experience
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hero-bar container">
+        <a href="#about" class="hero-pill">
+          <span class="dot" aria-hidden="true"></span>
+          Designed with intention
+        </a>
+        <a href="#editorial" class="scroll-ring" aria-label="Scroll to introduction">↓</a>
+        <span class="eyebrow">© 2026 noema</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         03. EDITORIAL INTRODUCTION
+         ======================================================================= -->
+    <section id="editorial" class="section container grid-12 bg-paper">
+      <div class="col-meta">
+        <span class="eyebrow">01 / Perspective</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <h2 class="statement col-main reveal">
+        Every great idea begins with a
+        <em class="serif-italic">different perspective.</em>
+      </h2>
+
+      <figure class="col-aside stack-sm reveal">
+        <div
+          class="scene scene-threshold"
+          role="img"
+          aria-label="Minimalist ivory plaster arch study catching diagonal afternoon light"
+        ></div>
+        <figcaption class="eyebrow">Fig. 01 — Threshold &amp; Light</figcaption>
+      </figure>
+
+      <div class="col-offset stack reveal">
+        <p class="lead">
+          True resonance is rarely found in noise. It emerges in the quiet interval
+          between structure and light, where restraint gives room for imagination.
+        </p>
+        <p class="muted">
+          Conceived as a universal canvas for original thought, this space frames
+          ideas with architectural clarity and calm emotional depth.
+        </p>
+
+        <dl class="pillars">
+          <div>
+            <dt>Atmosphere</dt>
+            <dd>Tactile stillness</dd>
+          </div>
+          <div>
+            <dt>Proportion</dt>
+            <dd>Measured balance</dd>
+          </div>
+          <div>
+            <dt>Intention</dt>
+            <dd>Nothing superfluous</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         04. VISUAL DISCOVERY / CURATED STUDIES
+         ======================================================================= -->
+    <section id="explore" class="section container grid-12 bg-paper border-top">
+      <div class="col-meta reveal">
+        <span class="eyebrow">02 / Curated Studies</span>
+      </div>
+
+      <div class="col-main stack-sm reveal">
+        <h2 class="title">
+          Three inquiries in <em class="serif-italic">spatial form</em>
+        </h2>
+        <p class="muted">
+          A modular exhibition of light, geometry, and reflection—adaptable to any subject.
+        </p>
+      </div>
+
+      <article class="study study-landscape reveal">
+        <div
+          class="scene scene-colonnade"
+          role="img"
+          aria-label="Architectural colonnade of curved arches beside calm reflective water"
+        ></div>
+        <span class="eyebrow">Study 01 — Light &amp; Rhythm</span>
+        <h3>Spaces Shaped by Silence</h3>
+        <details class="study-note">
+          <summary>
+            Explore Study
+            <span class="arrow" aria-hidden="true">→</span>
+          </summary>
+          <p>
+            Rhythmic arches trace the slow arc of daylight across limewash stone
+            and mirrored water.
+          </p>
+        </details>
+      </article>
+
+      <article class="study study-vertical reveal">
+        <div
+          class="scene scene-stair"
+          role="img"
+          aria-label="Sculptural curved staircase rising beside an arched shadow recess"
+        ></div>
+        <span class="eyebrow">Study 02 — Contour</span>
+        <h3>Weightless Geometry</h3>
+        <details class="study-note">
+          <summary>
+            Explore Study
+            <span class="arrow" aria-hidden="true">→</span>
+          </summary>
+          <p>
+            Continuous curved plaster dissolves monumental mass into quiet,
+            unhurried movement.
+          </p>
+        </details>
+      </article>
+
+      <article class="study study-wide reveal">
+        <div
+          class="scene scene-pavilion"
+          role="img"
+          aria-label="Minimalist twilight pavilion with frosted lavender monoliths over mirror water"
+        ></div>
+        <span class="eyebrow">Study 03 — Horizon</span>
+        <h3>A New Perspective on Possibilities</h3>
+        <details class="study-note">
+          <summary>
+            Explore Study
+            <span class="arrow" aria-hidden="true">→</span>
+          </summary>
+          <p>
+            Translucent lavender volumes glow gently over still water where
+            enclosure meets open sky.
+          </p>
+        </details>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         05. PHILOSOPHY / ABOUT
+         ======================================================================= -->
+    <section id="about" class="section container grid-12 align-center bg-ivory border-top">
+      <div class="col-left stack reveal">
+        <span class="eyebrow">03 / Philosophy</span>
+        <h2 class="title">
+          Meaning is found in the <em class="serif-italic">details.</em>
+        </h2>
+        <p class="lead">
+          Every surface, pause, and typographic interval shapes how an experience
+          is felt before a single word is read.
+        </p>
+
+        <ul class="notes">
+          <li><span>I.</span> Clarity over clutter — editing until only the essential remains.</li>
+          <li><span>II.</span> Atmospheric depth — light, tone, and rhythm in quiet concert.</li>
+          <li><span>III.</span> Universal form — timeless structure built to hold any vision.</li>
+        </ul>
+      </div>
+
+      <figure class="col-right stack-sm reveal">
+        <div
+          class="scene scene-aperture"
+          role="img"
+          aria-label="Vertical skylight beam grazing curved warm ivory plaster walls"
+        ></div>
+        <figcaption class="eyebrow">Plate IV — Zenith Aperture &amp; Limewash</figcaption>
+      </figure>
+    </section>
+
+    <!-- =======================================================================
+         06. FULL-WIDTH ARCHITECTURAL MOMENT
+         ======================================================================= -->
+    <section id="moment" class="moment container bg-ivory" aria-label="Architectural Sanctuary">
+      <div class="scene scene-oculus">
+        <div class="moment-copy">
+          <span class="eyebrow">04 / Sanctuary</span>
+          <h2 class="statement">
+            Where ideas become <em class="serif-italic">experiences.</em>
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         07. FINAL CALL TO ACTION
+         ======================================================================= -->
+    <section id="contact" class="section container cta-band">
+      <div class="cta-inner reveal">
+        <span class="eyebrow">05 / Dialogue</span>
+        <h2 class="statement">
+          Something extraordinary <em class="serif-italic">starts here.</em>
+        </h2>
+        <p class="lead">
+          An open canvas for concepts shaped with clarity, atmosphere, and quiet permanence.
+        </p>
+        <a href="mailto:hello@noema.studio" class="cta-primary">
+          Discover Something Extraordinary
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       08. PREMIUM FOOTER
+       ========================================================================= -->
+  <footer class="site-footer container bg-ivory border-top">
+    <div class="footer-grid">
+      <div class="stack-sm">
+        <a href="#top" class="brand">noema</a>
+        <p class="muted">
+          Creating beyond expectations through calm precision and editorial clarity.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="eyebrow">Navigation</h2>
+        <ul class="footer-list">
+          <li><a href="#hero">Index</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="eyebrow">Contact</h2>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@noema.studio">hello@noema.studio</a></li>
+          <li>Zurich · Kyoto · Digital</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="eyebrow">Connect</h2>
+        <ul class="footer-list">
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a></li>
+          <li><a href="https://are.na" target="_blank" rel="noopener noreferrer">Are.na</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="eyebrow">© 2026 noema — Designed with intention</span>
+      <a href="#top" class="eyebrow back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
